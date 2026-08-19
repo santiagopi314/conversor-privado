@@ -1,5 +1,10 @@
 ---
 import "../styles/global.css";
+import Seo from "../components/Seo.astro";
+
+const pageTitle = "Conversor Privado — Herramientas de PDF gratis y 100% privadas";
+const pageDescription =
+	"Herramientas gratis para PDF e imágenes: unir PDFs, comprimir fotos y convertir PDF a JPG o PNG. 100% privado, sin subir tus archivos a ningún servidor.";
 
 const tools = [
 	{
@@ -27,6 +32,23 @@ const tools = [
 		icon: "📄",
 	},
 ];
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "WebApplication",
+	name: "Conversor Privado",
+	description: pageDescription,
+	url: Astro.site?.toString(),
+	applicationCategory: "Utility",
+	operatingSystem: "Any (runs in the browser)",
+	offers: {
+		"@type": "Offer",
+		price: "0",
+		priceCurrency: "USD",
+	},
+	isAccessibleForFree: true,
+	featureList: tools.map((tool) => tool.title),
+};
 ---
 
 <html lang="es">
@@ -36,11 +58,7 @@ const tools = [
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<meta
-			name="description"
-			content="Herramientas gratis para trabajar con tus PDFs e imágenes. Todo se procesa en tu navegador: tus archivos nunca se suben a ningún servidor."
-		/>
-		<title>Conversor Privado — Herramientas de PDF gratis y 100% privadas</title>
+		<Seo title={pageTitle} description={pageDescription} structuredData={structuredData} />
 	</head>
 	<body class="min-h-screen bg-slate-50 text-slate-900">
 		<header class="border-b border-slate-200 bg-white">
