@@ -1,11 +1,16 @@
 ---
 import ToolLayout from "../layouts/ToolLayout.astro";
+import CompressImages from "../components/CompressImages";
 ---
 
 <ToolLayout title="Comprimir">
 	<h1 class="text-3xl font-bold">🗜️ Comprimir</h1>
 	<p class="mt-4 text-slate-600">
-		Próximamente: reducí el peso de tus imágenes y PDFs con
-		<code>browser-image-compression</code>, sin subir nada a un servidor.
+		Reducí el peso de tus imágenes (JPG, PNG o WebP) sin subir nada a un
+		servidor: todo se procesa en tu navegador con <code>browser-image-compression</code>.
 	</p>
+
+	<div class="mt-8">
+		<CompressImages client:load />
+	</div>
 </ToolLayout>
